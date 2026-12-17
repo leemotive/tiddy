@@ -1,7 +1,7 @@
 <template>
   <slot name="before"></slot>
   <ElTable ref="tableRef" v-bind="$attrs">
-    <TableCol v-for="col in visibleColumns" :key="col.label" v-bind="col" />
+    <TableCol v-for="col in visibleColumns" :key="unrefObjProp(col.columnKey || col.label)" v-bind="unrefObjProp(col)" />
     <template v-for="name in slotNames" :key="name" #[name]="scope">
       <slot v-bind="scope" :name="name"></slot>
     </template>
@@ -14,7 +14,7 @@ import { ElTable, type TableInstance } from 'element-plus';
 import { getSlotsFactory } from '../utils';
 import TableCol from './table-col.vue';
 import { computed, provide, useSlots, ref, unref, type Slots } from 'vue';
-import { tableCtxKey, tablePropsDef } from './utils';
+import { tableCtxKey, tablePropsDef, unrefObjProp } from './utils';
 
 defineOptions({
   inheritAttrs: false,
